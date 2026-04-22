@@ -16,7 +16,7 @@ router.post('/login', async (req, res) => {
     );
 
     if (result.rows.length === 0) {
-      return res.status(401).json({ error: 'Username atau password salah' });
+      return res.status(401).json({ error: 'Incorrect Username or password' });
     }
 
     const user = result.rows[0];
@@ -24,7 +24,7 @@ router.post('/login', async (req, res) => {
     // Cek password
     const isValid = await bcrypt.compare(password, user.password);
     if (!isValid) {
-      return res.status(401).json({ error: 'Username atau password salah' });
+      return res.status(401).json({ error: 'Incorrect Username or password' });
     }
 
     // Buat token

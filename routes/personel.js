@@ -40,7 +40,9 @@ router.get('/search', async (req, res) => {
 // GET semua personel
 router.get('/', async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM personel ORDER BY id ASC');
+    const result = await pool.query(
+      'SELECT * FROM personel ORDER BY TRIM(LOWER(name)) ASC'
+    );
     res.json(result.rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -50,7 +52,7 @@ router.get('/', async (req, res) => {
 // POST tambah personel
 router.post('/', upload.fields([{ name: 'foto' }, { name: 'originalCV' }]), async (req, res) => {
   try {
-    const { name, tanggalLahir, noTelp, email, namaCV, lokasi } = req.body;
+    const {name, tanggalLahir, noTelp, email, namaCV, lokasi } = req.body;
     const foto = req.files?.foto?.[0]?.filename || null;
     const cvFile = req.files?.originalCV?.[0]?.filename || null;
     const cvName = req.files?.originalCV?.[0]?.originalname || null;

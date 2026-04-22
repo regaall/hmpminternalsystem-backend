@@ -59,8 +59,8 @@ router.get('/office', async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT * FROM master_office ORDER BY 
-       CASE WHEN lokasi = 'Pusat' THEN 0 ELSE 1 END, 
-       lokasi ASC`
+       CASE WHEN location = 'Pusat' THEN 0 ELSE 1 END, 
+       location ASC`
     );
     res.json(result.rows);
   } catch (err) {
@@ -71,10 +71,10 @@ router.get('/office', async (req, res) => {
 // POST tambah master office
 router.post('/office', async (req, res) => {
   try {
-    const { lokasi, latitude, longitude, address } = req.body;
+    const { location, latitude, longitude, address } = req.body;
     const result = await pool.query(
-      'INSERT INTO master_office (lokasi, latitude, longitude, address) VALUES ($1, $2, $3, $4) RETURNING *',
-      [lokasi, latitude, longitude, address]
+      'INSERT INTO master_office (location, latitude, longitude, address) VALUES ($1, $2, $3, $4) RETURNING *',
+      [location, latitude, longitude, address]
     );
     res.json(result.rows[0]);
   } catch (err) {
@@ -85,10 +85,10 @@ router.post('/office', async (req, res) => {
 // PUT edit master office
 router.put('/office/:id', async (req, res) => {
   try {
-    const { lokasi, latitude, longitude, address } = req.body;
+    const { location, latitude, longitude, address } = req.body;
     const result = await pool.query(
-      'UPDATE master_office SET lokasi=$1, latitude=$2, longitude=$3, address=$4 WHERE id=$5 RETURNING *',
-      [lokasi, latitude, longitude, address, req.params.id]
+      'UPDATE master_office SET location=$1, latitude=$2, longitude=$3, address=$4 WHERE id=$5 RETURNING *',
+      [location, latitude, longitude, address, req.params.id]
     );
     res.json(result.rows[0]);
   } catch (err) {
